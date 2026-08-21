@@ -1,0 +1,52 @@
+cart = []
+
+while True:
+    print("\n1. Add Product")
+    print("2. View Cart")
+    print("3. Remove Product")
+    print("4. Total Price")
+    print("5. Exit")
+
+    choice = int(input("Enter choice: "))
+
+    if choice == 1:
+        name = input("Enter product name: ")
+        price = int(input("Enter price: "))
+
+        product = (name, price)
+        cart.append(product)
+
+        print("Product added!")
+
+    elif choice == 2:
+        if len(cart) == 0:
+            print("Cart is empty!")
+        else:
+            for product in cart:
+                print(product[0], ":", product[1])
+
+    elif choice == 3:
+        name = input("Enter product name to remove: ")
+
+        for product in cart:
+            if product[0] == name:
+                cart.remove(product)
+                print("Product removed!")
+                break
+        else:
+            print("Product not found!")
+
+    elif choice == 4:
+        total = 0
+
+        for product in cart:
+            total = total + product[1]
+
+        print("Total Price:", total)
+
+    elif choice == 5:
+        print("Thank you for shopping!")
+        break
+
+    else:
+        print("Invalid choice!")
